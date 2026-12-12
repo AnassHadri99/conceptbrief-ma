@@ -25,7 +25,9 @@ def load_flores(lang: str, split: str, limit: int) -> list[str]:
     from datasets import load_dataset
 
     ds = load_dataset("openlanguagedata/flores_plus", lang, split=split)
-    return list(ds["text"])[:limit]
+    # Sort by id so that line i is the same sentence in every language.
+    rows = sorted(zip(ds["id"], ds["text"]))
+    return [text for _, text in rows][:limit]
 
 
 def xsim_error(src: np.ndarray, tgt: np.ndarray) -> float:

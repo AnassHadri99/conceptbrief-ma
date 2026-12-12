@@ -61,19 +61,23 @@ class ConceptCodec:
             out[idx] = self._encode_one_lang(batch, lang)
         return out
 
-    def _encode_one_lang(self, batch: list[str], lang: str) -> np.ndarray:
+    def _encode_one_lang(self, batch: list[str], lang: str, batch_size: int = 32) -> np.ndarray:
         import torch
 
         if self.backend == "sonar":
-            emb = self._enc.predict(batch, source_lang=lang)
+            emb = self._enc.predict(batch, source_lang=lang, batch_size=batch_size)
             return emb.detach().cpu().float().numpy()
         self._tok.src_lang = lang
+        chunks = []
         with torch.inference_mode():
-            enc = self._tok(batch, return_tensors="pt", padding=True, truncation=True).to(self.device)
-            hidden = self._enc(**enc).last_hidden_state
-            mask = enc.attention_mask.unsqueeze(-1).float()
-            pooled = (hidden * mask).sum(1) / mask.sum(1)
-        return pooled.cpu().float().numpy()
+            for start in range(0, len(batch), batch_size):
+                enc = self._tok(
+                    batch[start : start + batch_size], return_tensors="pt", padding=True, truncation=True, max_length=512
+                ).to(self.device)
+                hidden = self._enc(**enc).last_hidden_state
+                mask = enc.attention_mask.unsqueeze(-1).float()
+                chunks.append(((hidden * mask).sum(1) / mask.sum(1)).cpu().float().numpy())
+        return np.concatenate(chunks) if chunks else np.zeros((0, 1024), dtype=np.float32)
 
     # ---------- decoder ----------
     def decode(self, embeddings: np.ndarray, target_lang: str = "fra_Latn", max_seq_len: int = 256) -> list[str]:

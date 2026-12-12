@@ -7,7 +7,7 @@ sentences it came from.
 > LLMs predict the next *token*. ConceptBrief-MA plans a summary one *idea* at a time, in a language-agnostic
 > concept space, so the same report gives the same brief whether it was written in French or in Darija.
 
-`demo GIF here` · `Hugging Face Space link here` · `2-min video link here`
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AnassHadri99/conceptbrief-ma/blob/main/notebooks/01_sonar_darija_check.ipynb) · `demo GIF here` · `Hugging Face Space link here` · `2-min video link here`
 
 **Status:** week 0 skeleton. The extractive concept planner works; the trained LCM planner arrives in weeks 3-4
 ([roadmap](docs/ROADMAP.md)).
@@ -55,6 +55,7 @@ pip install -e ".[dev]" && pytest            # normalizer, planner, tracing: no 
 # SONAR (GPU): install torch + fairseq2 matching your CUDA first, see the SONAR README
 pip install -e ".[sonar,segment,app]"
 python scripts/01_sonar_darija_check.py      # does SONAR understand Darija? (FLORES+, gated: accept terms first)
+                                             # or, no install: notebooks/01_sonar_darija_check.ipynb on Colab
 python scripts/03_make_synthetic_reports.py --n 3000
 python app/gradio_app.py
 ```
@@ -71,6 +72,7 @@ lcm_extension/      small LCM architecture + single-GPU recipe for the upstream 
 scripts/            01 SONAR darija check · 02 data -> Parquet concepts · 03 synthetic factory reports
 app/ api/           Gradio demo · FastAPI /brief
 data/               fr-darija factory glossary
+notebooks/          step-by-step Colab notebooks (week 1: SONAR x Darija)
 docs/               roadmap, dataset card
 tests/              pytest, runs on CPU with a fake codec
 ```
