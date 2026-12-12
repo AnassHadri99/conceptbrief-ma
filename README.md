@@ -1,1 +1,95 @@
-# conceptbrief-ma
+# ConceptBrief-MA
+
+**Next-Concept Modeling for Moroccan factory reports.** Turn shift, maintenance and non-conformity notes written in
+French, Darija, Arabizi or Arabic into a structured French (or Arabic) brief, where every line points back to the
+sentences it came from.
+
+> LLMs predict the next *token*. ConceptBrief-MA plans a summary one *idea* at a time, in a language-agnostic
+> concept space, so the same report gives the same brief whether it was written in French or in Darija.
+
+`demo GIF here` · `Hugging Face Space link here` · `2-min video link here`
+
+**Status:** week 0 skeleton. The extractive concept planner works; the trained LCM planner arrives in weeks 3-4
+([roadmap](docs/ROADMAP.md)).
+
+## Why
+
+In Moroccan wiring-harness and electronics plants, technicians write incidents the way they speak:
+
+```
+Rapport équipe nuit, L2. La sertisseuse wa9fa. wa9fna 45 d9i9a. بدلنا البييس. Lmochkil mazal, kantsennaw lpiece de rechange.
+```
+
+Managers, auditors and foreign customers need a clean report. Doing it by hand is slow and loses information.
+
+## How it works
+
+```
+report (fr / ar / darija / arabizi)
+  1. normalize   Arabizi -> Arabic script, language ID per sentence, factory glossary      [this repo]
+  2. segment     one sentence = one concept (SaT)                                           [reused]
+  3. encode      SONAR: each sentence -> 1024-d concept vector (ary_Arab, arb_Arab, fra_Latn) [reused]
+  4. plan        concept planner: small LCM (next-concept prediction) or extractive MMR     [this repo]
+  5. decode      SONAR decoder: concepts -> French or Arabic sentences                     [reused]
+  6. trace       each output sentence linked to its source sentences (cosine similarity)   [this repo]
+```
+
+Built on [facebookresearch/large_concept_model](https://github.com/facebookresearch/large_concept_model) (MIT) and
+[facebookresearch/SONAR](https://github.com/facebookresearch/SONAR).
+
+| Part | Reused | Added here |
+| --- | --- | --- |
+| Concepts | SONAR encoder/decoder, SaT | Darija quality check on FLORES+ (`scripts/01_sonar_darija_check.py`) |
+| Input | - | Arabizi normalizer, Darija/MSA/French language ID, fr-darija factory glossary |
+| Model | LCM MSE recipe, trainer, datacards | `base_lcm_small_ma` (~115M) + single-GPU recipe (`lcm_extension/`) |
+| Data | Wikipedia prep script | Darija corpora pipeline, synthetic Moroccan factory reports |
+| Output | - | Traceability, Gradio demo, FastAPI service |
+| Evaluation | ROUGE | LCM vs token LLM, fr/darija consistency, latency |
+
+## Quick start
+
+```bash
+git clone https://github.com/AnassHadri99/conceptbrief-ma && cd conceptbrief-ma
+pip install -e ".[dev]" && pytest            # normalizer, planner, tracing: no GPU needed
+
+# SONAR (GPU): install torch + fairseq2 matching your CUDA first, see the SONAR README
+pip install -e ".[sonar,segment,app]"
+python scripts/01_sonar_darija_check.py      # does SONAR understand Darija? (FLORES+, gated: accept terms first)
+python scripts/03_make_synthetic_reports.py --n 3000
+python app/gradio_app.py
+```
+
+Training the LCM uses the upstream repo checked out under `third_party/large_concept_model`; see
+[`lcm_extension/README.md`](lcm_extension/README.md). Note the upstream repo pins `fairseq2==0.3.0rc1` while recent
+`sonar-space` wants `fairseq2>=0.5.2`: keep one environment per stage, or embed with the `hf` backend.
+
+## Repository layout
+
+```
+src/conceptbrief/   normalize/ (arabizi, langid) · segment · encode (SONAR) · planners/ · trace · pipeline
+lcm_extension/      small LCM architecture + single-GPU recipe for the upstream repo
+scripts/            01 SONAR darija check · 02 data -> Parquet concepts · 03 synthetic factory reports
+app/ api/           Gradio demo · FastAPI /brief
+data/               fr-darija factory glossary
+docs/               roadmap, dataset card
+tests/              pytest, runs on CPU with a fake codec
+```
+
+## Results
+
+_To fill in week 6: xsim on FLORES+, ROUGE-L vs a token LLM (Atlas-Chat-2B), fr/darija consistency, latency, and
+failure cases._
+
+## Limits and licenses
+
+- **Research demonstrator.** The SONAR text encoder and decoder are released by Meta under a **non-commercial**
+  license. A company deployment needs a commercial license or a different encoder; the `ConceptCodec` interface is
+  there so it can be swapped.
+- Code in this repo: MIT. Upstream LCM code: MIT.
+- Darija datasets used for training (Goud-sum, Atlaset, DODa) are for research; check each license before reuse.
+- The factory reports in `scripts/03_make_synthetic_reports.py` are **synthetic**.
+
+## Credits
+
+Large Concept Models (Meta FAIR), SONAR (Meta FAIR), SaT/wtpsplit, AtlasIA and the DODa team for Darija resources.
+Author: Anass, AI engineering student (INE).

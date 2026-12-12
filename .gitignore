@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+data/parquet/
+data/synthetic/
+checkpoints/
+results/
+wandb/
+*.pt
+.ipynb_checkpoints/

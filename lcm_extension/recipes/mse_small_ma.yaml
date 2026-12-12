@@ -1,0 +1,72 @@
+# @package trainer
+# Single-GPU pre-training recipe for base_lcm_small_ma.
+# Copy to third_party/large_concept_model/recipes/train/pretrain/mse_small_ma.yaml
+# Derived from recipes/train/pretrain/mse.yaml (1.6B, 4 nodes x 8 GPUs).
+
+_trainer_: lcm.train.lcm.trainer.prepare_lcm_trainer
+
+output_dir: ??
+
+model_arch: base_lcm_small_ma
+
+criterion:
+  name: next_sentence_mse
+  reduction: sum
+  compute_rmse: False
+
+dtype: "torch.float16"      # T4/P100 have no bf16
+use_optimizer_in_fp32: true
+use_fsdp: false             # one GPU
+fsdp_fp32_reduce: false
+
+lr: 0.0003
+lr_schedule: cosine
+num_lr_warmup_steps: 1_000
+max_steps: 30_000           # ~8-10 h on a T4; tune after the first run
+gradient_accumulation: 4    # compensates for the small max_tokens
+max_grad_norm: 25
+weight_decay: 0.1
+adam_betas:
+  - 0.9
+  - 0.95
+adam_eps: 1e-5
+
+validate_every_n_steps: 1_000
+save_model_every_n_steps: 1_000
+checkpoint_every_n_steps: 1_000
+keep_last_n_checkpoints: 2
+preserve_consolidated_models: True
+publish_metrics_every_n_steps: 50
+
+seed: 1
+profile: false
+
+data_loading_config:
+  max_tokens: 1000          # value used by the repo's own local 2-GPU example
+  min_batch_size: 1
+  len_to_wrap_long_seq: 128
+  packing: false
+  min_length_of_sequences: 1
+  min_length_after_batching: 2
+  num_parallel_calls: 1
+  nb_prefetch: 2
+  nb_epochs: 3
+
+validation_data_loading_config:
+  len_to_wrap_long_seq: 128
+
+training_data:
+  - name: "conceptbrief_pretrain=train"
+    source_suffix_text: "End of text."
+
+validation_data:
+  - name: "conceptbrief_pretrain=validation"
+    source_suffix_text: "End of text."
+
+requirements:
+  nodes: 1
+  tasks_per_node: 1
+  gpus_per_node: 1
+  cpus_per_task: 4
+  mem_gb: 0
+  timeout_min: 720
