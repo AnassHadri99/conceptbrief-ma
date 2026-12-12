@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner-github.png" alt="ConceptBrief-MA: Next-Concept Modeling for Moroccan factory reports" width="100%"></p>
+
 # ConceptBrief-MA
 
 **Next-Concept Modeling for Moroccan factory reports.** Turn shift, maintenance and non-conformity notes written in
