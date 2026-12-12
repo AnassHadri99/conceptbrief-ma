@@ -2,7 +2,7 @@
 
 Each week ends with something visible on GitHub.
 
-- [ ] **Week 1: SONAR and Darija.** Install, encode/decode fr/ar/darija, run `notebooks/01_sonar_darija_check.ipynb` on Colab (or `scripts/01_sonar_darija_check.py`).
+- [x] **Week 1: SONAR and Darija.** Done 2026-12-12: Darija -> French xsim error 0.5 % on FLORES+ dev. Install, encode/decode fr/ar/darija, run `notebooks/01_sonar_darija_check.ipynb` on Colab (or `scripts/01_sonar_darija_check.py`).
   Deliverable: score table in the README. LinkedIn post 1: "Does a Meta model understand Darija at the level of ideas?"
 - [ ] **Week 2: data pipeline.** `scripts/02_prepare_data.py` on French/Arabic Wikipedia, Goud-sum and part of Atlaset
   (~1-2M sentences) into Parquet; declare the datacard. Deliverable: corpus statistics.

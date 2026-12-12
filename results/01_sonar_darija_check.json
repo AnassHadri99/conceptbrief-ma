@@ -1,0 +1,6 @@
+{
+  "ary_Arab -> fra_Latn": 0.5,
+  "arb_Arab -> fra_Latn": 0.0,
+  "ary_Arab -> arb_Arab": 0.4,
+  "fra_Latn -> eng_Latn": 0.0
+}

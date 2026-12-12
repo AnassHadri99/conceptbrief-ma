@@ -9,7 +9,7 @@ sentences it came from.
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AnassHadri99/conceptbrief-ma/blob/main/notebooks/01_sonar_darija_check.ipynb) · `demo GIF here` · `Hugging Face Space link here` · `2-min video link here`
 
-**Status:** week 0 skeleton. The extractive concept planner works; the trained LCM planner arrives in weeks 3-4
+**Status:** week 1 done (SONAR x Darija check, see [Results](#results)). The extractive concept planner works; the trained LCM planner arrives in weeks 3-4
 ([roadmap](docs/ROADMAP.md)).
 
 ## Why
@@ -79,8 +79,28 @@ tests/              pytest, runs on CPU with a fake codec
 
 ## Results
 
-_To fill in week 6: xsim on FLORES+, ROUGE-L vs a token LLM (Atlas-Chat-2B), fr/darija consistency, latency, and
-failure cases._
+### Week 1: does SONAR understand Darija? Yes, at the sentence level.
+
+Cross-lingual retrieval error (xsim) on FLORES+ `dev` (997 sentences): for each sentence, is its nearest neighbour
+in the other language its true translation? Lower is better. Encoder: SONAR text encoder
+(`cointegrated/SONAR_200_text_encoder` port), [notebook](notebooks/01_sonar_darija_check.ipynb).
+
+![SONAR x Darija](results/01_sonar_darija_check.png)
+
+| Direction | xsim error |
+| --- | --- |
+| Darija (`ary_Arab`) -> French | 0.5 % (about 5 / 997) |
+| Darija -> Modern Standard Arabic | 0.4 % (about 4 / 997) |
+| Modern Standard Arabic -> French | 0.0 % |
+| French -> English (reference) | 0.0 % |
+
+Takeaway: a Darija sentence and its French translation land on almost the same concept vector, so a concept model
+can plan in one space for both languages. Limits: FLORES+ is clean, Arabic-script, edited text; real factory notes
+are code-switched and often in Arabizi, which is what weeks 5-6 test.
+
+### Next
+
+_Week 6: ROUGE-L vs a token LLM (Atlas-Chat-2B), fr/darija consistency, latency, and failure cases._
 
 ## Limits and licenses
 
