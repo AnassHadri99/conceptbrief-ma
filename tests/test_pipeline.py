@@ -30,7 +30,7 @@ REPORT = (
 
 
 def test_prepare_normalizes_arabizi_and_detects_langs():
-    cb = ConceptBrief(FakeCodec(), use_sat=False)
+    cb = ConceptBrief(FakeCodec(), use_sat=False, glossary=False)
     sents, langs = cb.prepare(REPORT)
     assert len(sents) == 4
     assert langs[0] == "fra" and langs[2] == "ary"
@@ -39,7 +39,7 @@ def test_prepare_normalizes_arabizi_and_detects_langs():
 
 def test_summarize_end_to_end():
     codec = FakeCodec()
-    brief = ConceptBrief(codec, use_sat=False).summarize(REPORT, max_concepts=2)
+    brief = ConceptBrief(codec, use_sat=False, glossary=False).summarize(REPORT, max_concepts=2)
     assert len(brief.summary) == 2 == len(brief.links)
     assert "ary_Arab" in codec.seen_langs[0]
     md = brief.to_markdown()

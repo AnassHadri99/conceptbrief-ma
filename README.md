@@ -14,6 +14,19 @@ sentences it came from.
 **Status:** week 1 done (SONAR x Darija check, see [Results](#results)). The extractive concept planner works; the trained LCM planner arrives in weeks 3-4
 ([roadmap](docs/ROADMAP.md)).
 
+## Demo
+
+![ConceptBrief-MA demo: a quality report in French, Darija and Arabizi becomes a French brief with source links](assets/screenshots/demo-quality-report.png)
+
+Real output, CPU only: SONAR concepts (HF encoder port) + extractive concept planner + NLLB-200 to decode the chosen
+concepts + the factory glossary. Without the glossary, a general model reads «بدلنا البييس» ("we changed the part") as
+"we changed clothes" ([screenshot](assets/screenshots/demo-night-shift-no-glossary.png)).
+
+```bash
+pip install -e ".[hf,app]"
+PYTHONPATH=src python app/gradio_app.py      # downloads SONAR encoder + NLLB-600M (~5 GB), runs on CPU
+```
+
 ## Why
 
 In Moroccan wiring-harness and electronics plants, technicians write incidents the way they speak:
