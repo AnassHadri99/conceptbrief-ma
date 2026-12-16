@@ -15,6 +15,8 @@ SONAR_CODES = {
     "eng": "eng_Latn",
     "arb": "arb_Arab",  # Modern Standard Arabic
     "ary": "ary_Arab",  # Moroccan Darija
+    "spa": "spa_Latn",
+    "deu": "deu_Latn",
 }
 
 # Frequent Darija words in Arabic script that MSA does not use.
@@ -25,7 +27,17 @@ DARIJA_MARKERS = {
 
 MSA_MARKERS = {"الذي", "التي", "تم", "قد", "هذا", "هذه", "بسبب", "إلى", "أن", "لقد", "حيث"}
 
-ENGLISH_MARKERS = {"the", "and", "is", "was", "with", "machine's", "of", "to", "line"}
+ENGLISH_MARKERS = {"the", "and", "is", "was", "with", "machine's", "of", "to", "line", "we", "has", "still",
+                   "shift", "for", "are", "were", "after", "waiting", "replaced", "stopped", "quality",
+                   "audit", "parts", "log", "lost", "night", "production", "our", "in"}
+SPANISH_MARKERS = {"el", "los", "las", "está", "una", "del", "por", "turno", "máquina", "línea", "pieza",
+                   "hemos", "sigue", "esperamos", "parada", "minutos", "y", "técnico", "cambió", "faltan",
+                   "almacén", "mantenimiento", "terminales", "ha", "vuelto", "tarde"}
+GERMAN_MARKERS = {"der", "die", "das", "ist", "und", "wir", "haben", "nicht", "maschine", "schicht",
+                  "linie", "steht", "minuten", "warten", "auf", "ein", "eine", "wurde", "kabel", "einen",
+                  "für", "los", "qualitätsprüfung", "bestanden", "zwölf", "schlechten"}
+_SPANISH_CHARS = re.compile(r"[ñáíóú¿¡]", re.IGNORECASE)
+_GERMAN_CHARS = re.compile(r"[äöüß]", re.IGNORECASE)
 
 _ARABIC_CHAR = re.compile(r"[؀-ۿ]")
 _LATIN_CHAR = re.compile(r"[A-Za-z]")
@@ -33,7 +45,7 @@ _WORD = re.compile(r"[\w']+", re.UNICODE)
 
 
 def detect_language(sentence: str) -> str:
-    """Return a short code: 'ary', 'arb', 'fra', 'eng' or 'arabizi'.
+    """Return a short code: 'ary', 'arb', 'fra', 'eng', 'spa', 'deu' or 'arabizi'.
 
     'arabizi' means: normalize with `normalize_arabizi` first, then it is 'ary'.
     """
@@ -52,8 +64,16 @@ def detect_language(sentence: str) -> str:
     if words and arabizi_words / len(words) >= 0.3:
         return "arabizi"
     lowered = {w.lower() for w in words}
-    if len(lowered & ENGLISH_MARKERS) >= 2:
-        return "eng"
+    scores = {
+        "eng": len(lowered & ENGLISH_MARKERS),
+        "spa": len(lowered & SPANISH_MARKERS),
+        "deu": len(lowered & GERMAN_MARKERS),
+    }
+    scores["spa"] += 2 * bool(_SPANISH_CHARS.search(sentence))
+    scores["deu"] += 2 * bool(_GERMAN_CHARS.search(sentence))
+    best = max(scores, key=scores.get)
+    if scores[best] >= 2:
+        return best
     return "fra"
 
 

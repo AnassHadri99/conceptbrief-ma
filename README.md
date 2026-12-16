@@ -14,18 +14,20 @@ sentences it came from.
 **Status:** week 1 done (SONAR x Darija check, see [Results](#results)). The extractive concept planner works; the trained LCM planner arrives in weeks 3-4
 ([roadmap](docs/ROADMAP.md)).
 
-## Demo
+## Demo: ConceptBrief Studio
 
-![ConceptBrief-MA demo: a quality report in French, Darija and Arabizi becomes a French brief with source links](assets/screenshots/demo-quality-report.png)
+![ConceptBrief Studio: a quality report written in English, German, French and Spanish becomes a French brief; every line is traced to its source sentence](assets/screenshots/studio-audit.png)
 
 Real output, CPU only: SONAR concepts (HF encoder port) + extractive concept planner + NLLB-200 to decode the chosen
-concepts + the factory glossary. Without the glossary, a general model reads «بدلنا البييس» ("we changed the part") as
-"we changed clothes" ([screenshot](assets/screenshots/demo-night-shift-no-glossary.png)).
+concepts (+ a factory glossary for Darija shop-floor terms). Input in any of SONAR's ~200 languages, brief in French or English.
 
 ```bash
 pip install -e ".[hf,app]"
-PYTHONPATH=src python app/gradio_app.py      # downloads SONAR encoder + NLLB-600M (~5 GB), runs on CPU
+PYTHONPATH=src:. uvicorn app.studio:app --port 8000   # open http://127.0.0.1:8000 (downloads ~5 GB of models)
 ```
+
+Same factory sentence in 6 languages lands in the same place in concept space: 48/48 sentences have a translation of
+the same sentence as nearest neighbour (`scripts/04_concept_constellation.py`, `results/04_constellation.json`).
 
 ## Why
 

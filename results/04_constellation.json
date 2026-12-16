@@ -1,0 +1,487 @@
+{
+ "points": [
+  {
+   "concept": "Machine down",
+   "lang": "fr",
+   "text": "La machine est en panne.",
+   "xyz": [
+    0.2383,
+    0.2835,
+    0.0
+   ]
+  },
+  {
+   "concept": "Machine down",
+   "lang": "en",
+   "text": "The machine is down.",
+   "xyz": [
+    0.2622,
+    0.354,
+    0.0
+   ]
+  },
+  {
+   "concept": "Machine down",
+   "lang": "es",
+   "text": "La máquina está averiada.",
+   "xyz": [
+    0.1748,
+    0.267,
+    0.0
+   ]
+  },
+  {
+   "concept": "Machine down",
+   "lang": "de",
+   "text": "Die Maschine ist ausgefallen.",
+   "xyz": [
+    0.1877,
+    0.422,
+    0.0
+   ]
+  },
+  {
+   "concept": "Machine down",
+   "lang": "it",
+   "text": "La macchina è guasta.",
+   "xyz": [
+    0.2022,
+    0.2915,
+    0.0
+   ]
+  },
+  {
+   "concept": "Machine down",
+   "lang": "pt",
+   "text": "A máquina está avariada.",
+   "xyz": [
+    0.1858,
+    0.2961,
+    0.0
+   ]
+  },
+  {
+   "concept": "Part replaced",
+   "lang": "fr",
+   "text": "Nous avons remplacé la pièce.",
+   "xyz": [
+    0.7893,
+    0.1674,
+    0.0
+   ]
+  },
+  {
+   "concept": "Part replaced",
+   "lang": "en",
+   "text": "We replaced the part.",
+   "xyz": [
+    0.844,
+    0.0443,
+    0.0
+   ]
+  },
+  {
+   "concept": "Part replaced",
+   "lang": "es",
+   "text": "Hemos cambiado la pieza.",
+   "xyz": [
+    0.8125,
+    0.1958,
+    0.0
+   ]
+  },
+  {
+   "concept": "Part replaced",
+   "lang": "de",
+   "text": "Wir haben das Teil ersetzt.",
+   "xyz": [
+    0.726,
+    0.0073,
+    0.0
+   ]
+  },
+  {
+   "concept": "Part replaced",
+   "lang": "it",
+   "text": "Abbiamo sostituito il pezzo.",
+   "xyz": [
+    0.7866,
+    0.0861,
+    0.0
+   ]
+  },
+  {
+   "concept": "Part replaced",
+   "lang": "pt",
+   "text": "Substituímos a peça.",
+   "xyz": [
+    0.8865,
+    0.2106,
+    0.0
+   ]
+  },
+  {
+   "concept": "Waiting for spare part",
+   "lang": "fr",
+   "text": "Nous attendons la pièce de rechange.",
+   "xyz": [
+    0.8673,
+    0.0491,
+    0.0
+   ]
+  },
+  {
+   "concept": "Waiting for spare part",
+   "lang": "en",
+   "text": "We are waiting for the spare part.",
+   "xyz": [
+    0.8994,
+    0.0267,
+    0.0
+   ]
+  },
+  {
+   "concept": "Waiting for spare part",
+   "lang": "es",
+   "text": "Estamos esperando el repuesto.",
+   "xyz": [
+    0.8382,
+    0.0535,
+    0.0
+   ]
+  },
+  {
+   "concept": "Waiting for spare part",
+   "lang": "de",
+   "text": "Wir warten auf das Ersatzteil.",
+   "xyz": [
+    0.9025,
+    0.0192,
+    0.0
+   ]
+  },
+  {
+   "concept": "Waiting for spare part",
+   "lang": "it",
+   "text": "Stiamo aspettando il pezzo di ricambio.",
+   "xyz": [
+    0.9116,
+    0.068,
+    0.0
+   ]
+  },
+  {
+   "concept": "Waiting for spare part",
+   "lang": "pt",
+   "text": "Estamos à espera da peça de reposição.",
+   "xyz": [
+    0.9318,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "concept": "Line restarted",
+   "lang": "fr",
+   "text": "La ligne a redémarré.",
+   "xyz": [
+    0.2199,
+    0.152,
+    0.0
+   ]
+  },
+  {
+   "concept": "Line restarted",
+   "lang": "en",
+   "text": "The line has restarted.",
+   "xyz": [
+    0.2577,
+    0.2345,
+    0.0
+   ]
+  },
+  {
+   "concept": "Line restarted",
+   "lang": "es",
+   "text": "La línea ha vuelto a arrancar.",
+   "xyz": [
+    0.1491,
+    0.2586,
+    0.0
+   ]
+  },
+  {
+   "concept": "Line restarted",
+   "lang": "de",
+   "text": "Die Linie läuft wieder.",
+   "xyz": [
+    0.2521,
+    0.1962,
+    0.0
+   ]
+  },
+  {
+   "concept": "Line restarted",
+   "lang": "it",
+   "text": "La linea è ripartita.",
+   "xyz": [
+    0.3901,
+    0.2466,
+    0.0
+   ]
+  },
+  {
+   "concept": "Line restarted",
+   "lang": "pt",
+   "text": "A linha voltou a funcionar.",
+   "xyz": [
+    0.2875,
+    0.1768,
+    0.0
+   ]
+  },
+  {
+   "concept": "Overheating",
+   "lang": "fr",
+   "text": "Le moteur chauffe trop.",
+   "xyz": [
+    0.0619,
+    0.4284,
+    0.0
+   ]
+  },
+  {
+   "concept": "Overheating",
+   "lang": "en",
+   "text": "The motor is overheating.",
+   "xyz": [
+    0.0944,
+    0.4041,
+    0.0
+   ]
+  },
+  {
+   "concept": "Overheating",
+   "lang": "es",
+   "text": "El motor se está sobrecalentando.",
+   "xyz": [
+    0.0,
+    0.4571,
+    0.0
+   ]
+  },
+  {
+   "concept": "Overheating",
+   "lang": "de",
+   "text": "Der Motor überhitzt.",
+   "xyz": [
+    0.0265,
+    0.4833,
+    0.0
+   ]
+  },
+  {
+   "concept": "Overheating",
+   "lang": "it",
+   "text": "Il motore si surriscalda.",
+   "xyz": [
+    0.0256,
+    0.4702,
+    0.0
+   ]
+  },
+  {
+   "concept": "Overheating",
+   "lang": "pt",
+   "text": "O motor está a sobreaquecer.",
+   "xyz": [
+    0.0642,
+    0.4555,
+    0.0
+   ]
+  },
+  {
+   "concept": "Parts in quarantine",
+   "lang": "fr",
+   "text": "Les pièces sont en quarantaine.",
+   "xyz": [
+    0.9123,
+    0.1449,
+    0.0
+   ]
+  },
+  {
+   "concept": "Parts in quarantine",
+   "lang": "en",
+   "text": "The parts are in quarantine.",
+   "xyz": [
+    0.7705,
+    0.0102,
+    0.0
+   ]
+  },
+  {
+   "concept": "Parts in quarantine",
+   "lang": "es",
+   "text": "Las piezas están en cuarentena.",
+   "xyz": [
+    0.9078,
+    0.0272,
+    0.0
+   ]
+  },
+  {
+   "concept": "Parts in quarantine",
+   "lang": "de",
+   "text": "Die Teile sind in Quarantäne.",
+   "xyz": [
+    0.8661,
+    0.0216,
+    0.0
+   ]
+  },
+  {
+   "concept": "Parts in quarantine",
+   "lang": "it",
+   "text": "I pezzi sono in quarantena.",
+   "xyz": [
+    0.9293,
+    0.0908,
+    0.0
+   ]
+  },
+  {
+   "concept": "Parts in quarantine",
+   "lang": "pt",
+   "text": "As peças estão em quarentena.",
+   "xyz": [
+    0.897,
+    0.0509,
+    0.0
+   ]
+  },
+  {
+   "concept": "Stock shortage",
+   "lang": "fr",
+   "text": "Il manque des connecteurs en stock.",
+   "xyz": [
+    0.6943,
+    0.2713,
+    0.0
+   ]
+  },
+  {
+   "concept": "Stock shortage",
+   "lang": "en",
+   "text": "We are short of connectors in stock.",
+   "xyz": [
+    0.7896,
+    0.3558,
+    0.0
+   ]
+  },
+  {
+   "concept": "Stock shortage",
+   "lang": "es",
+   "text": "Faltan conectores en el almacén.",
+   "xyz": [
+    0.4926,
+    0.259,
+    0.0
+   ]
+  },
+  {
+   "concept": "Stock shortage",
+   "lang": "de",
+   "text": "Im Lager fehlen Steckverbinder.",
+   "xyz": [
+    0.4625,
+    0.2361,
+    0.0
+   ]
+  },
+  {
+   "concept": "Stock shortage",
+   "lang": "it",
+   "text": "Mancano connettori in magazzino.",
+   "xyz": [
+    0.5866,
+    0.2237,
+    0.0
+   ]
+  },
+  {
+   "concept": "Stock shortage",
+   "lang": "pt",
+   "text": "Faltam conectores no armazém.",
+   "xyz": [
+    0.4572,
+    0.2552,
+    0.0
+   ]
+  },
+  {
+   "concept": "Production lost",
+   "lang": "fr",
+   "text": "Nous avons perdu 45 minutes de production.",
+   "xyz": [
+    1.0,
+    0.9692,
+    0.0
+   ]
+  },
+  {
+   "concept": "Production lost",
+   "lang": "en",
+   "text": "We lost 45 minutes of production.",
+   "xyz": [
+    0.9607,
+    0.9234,
+    0.0
+   ]
+  },
+  {
+   "concept": "Production lost",
+   "lang": "es",
+   "text": "Hemos perdido 45 minutos de producción.",
+   "xyz": [
+    0.991,
+    0.9925,
+    0.0
+   ]
+  },
+  {
+   "concept": "Production lost",
+   "lang": "de",
+   "text": "Wir haben 45 Minuten Produktion verloren.",
+   "xyz": [
+    0.8768,
+    0.9696,
+    0.0
+   ]
+  },
+  {
+   "concept": "Production lost",
+   "lang": "it",
+   "text": "Abbiamo perso 45 minuti di produzione.",
+   "xyz": [
+    0.9492,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "concept": "Production lost",
+   "lang": "pt",
+   "text": "Perdemos 45 minutos de produção.",
+   "xyz": [
+    0.9696,
+    0.9927,
+    0.0
+   ]
+  }
+ ],
+ "mean_cos_same_concept": 0.895,
+ "mean_cos_other_concepts": 0.388,
+ "nearest_neighbour_same_concept": 1.0
+}

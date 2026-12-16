@@ -59,7 +59,7 @@ class ConceptBrief:
         for raw in split_sentences(report, use_sat=self.use_sat):
             s, hits = apply_glossary(raw) if self.glossary else (raw, [])
             lang = detect_language(s)
-            if lang in ("arabizi", "fra", "eng"):
+            if lang == "arabizi":
                 s = normalize_arabizi(s)  # code-switched sentences: only Darija tokens change
                 if _ARABIC.search(s):
                     lang = "ary"  # Darija left after normalization: encode/translate as Darija

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConceptBrief Studio</title>
+<style>
+:root{
+  --bg:#05070F; --bg2:#0A0F1E; --glass:rgba(255,255,255,.045); --glass2:rgba(255,255,255,.07); --line:rgba(255,255,255,.09);
+  --text:#F1F4FA; --muted:#8E98B0; --dim:#596480;
+  --amber:#FFB938; --orange:#FF7A3D; --violet:#8B7CFF; --cyan:#3EE0D0; --pink:#FF6FA0; --blue:#6EA8FF; --lime:#B7F36B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow:hidden}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+/* ambient light */
+.aura{position:fixed;inset:-20%;pointer-events:none;z-index:0;
+  background:
+   radial-gradient(40% 35% at 18% 20%, rgba(139,124,255,.22), transparent 70%),
+   radial-gradient(35% 35% at 55% 55%, rgba(255,185,56,.16), transparent 70%),
+   radial-gradient(35% 30% at 88% 15%, rgba(62,224,208,.14), transparent 70%);
+  filter:blur(10px)}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);background-size:26px 26px}
+.app{position:relative;z-index:1;height:100vh;display:grid;grid-template-rows:auto 1fr auto;gap:18px;padding:22px 28px}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:21px;letter-spacing:-.02em}
+.brand .logo{width:30px;height:30px;border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,#FFF0C4,var(--amber) 38%,var(--orange) 75%,#9C3B10);
+  box-shadow:0 0 22px rgba(255,185,56,.65)}
+.brand small{font:600 11px "JetBrains Mono";letter-spacing:.14em;color:var(--amber);border:1px solid rgba(255,185,56,.4);padding:4px 8px;border-radius:99px;margin-left:4px}
+.tabs{display:flex;gap:8px;margin-left:18px}
+.tab{font:500 15px Inter;color:var(--muted);padding:10px 16px;border-radius:12px;border:1px solid transparent;cursor:pointer;display:flex;align-items:center;gap:10px;background:none}
+.tab:hover{color:var(--text)}
+.tab.on{color:var(--text);background:var(--glass2);border-color:var(--line)}
+.tab .flags{display:flex;gap:3px}
+.tab .flags i{width:7px;height:7px;border-radius:50%}
+.spacer{flex:1}
+.seg{display:flex;background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{font:600 14px Inter;color:var(--muted);background:none;border:0;padding:8px 14px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--text);color:#0A0F1E}
+.switch{display:flex;align-items:center;gap:10px;font:500 14px Inter;color:var(--muted);cursor:pointer;user-select:none}
+.switch .k{width:40px;height:23px;border-radius:99px;background:#26304A;position:relative;transition:.2s}
+.switch .k::after{content:'';position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s}
+.switch.on .k{background:linear-gradient(135deg,var(--amber),var(--orange))}
+.switch.on .k::after{left:20px}
+.run{font:700 15px Inter;border:0;border-radius:12px;padding:12px 20px;cursor:pointer;color:#1B1203;
+  background:linear-gradient(135deg,#FFE08A,var(--amber) 40%,var(--orange));box-shadow:0 8px 30px rgba(255,140,50,.35);display:flex;gap:10px;align-items:center}
+
+/* stage */
+.stage{display:grid;grid-template-columns:1fr 1.05fr 1.15fr;gap:22px;min-height:0}
+.panel{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);
+  border-radius:24px;padding:22px 22px 18px;display:flex;flex-direction:column;min-height:0;backdrop-filter:blur(14px);
+  box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.ph{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.ph .step{width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;font:700 13px "JetBrains Mono";
+  background:var(--glass2);border:1px solid var(--line);color:var(--muted)}
+.ph h3{font:700 18px Inter;letter-spacing:-.01em}
+.ph .sub{margin-left:auto;font:12px "JetBrains Mono";color:var(--dim);letter-spacing:.04em}
+.panel.out{border-color:rgba(255,185,56,.45);background:linear-gradient(180deg,rgba(255,185,56,.12),rgba(255,122,61,.03) 60%,rgba(255,255,255,.02))}
+.panel.out .ph .step{background:linear-gradient(135deg,#FFE08A,var(--orange));color:#1B1203;border:0}
+/* connectors between panels */
+.stage .panel:not(:last-child)::after{content:'';position:absolute;right:-22px;top:50%;width:22px;height:2px;
+  background:linear-gradient(90deg,rgba(255,185,56,.1),var(--amber));box-shadow:0 0 12px var(--amber)}
+
+/* input sentences */
+.src{display:flex;flex-direction:column;gap:10px;overflow:auto}
+.s{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border-radius:16px;background:rgba(5,7,15,.45);border:1px solid var(--line);transition:.3s}
+.s.sel{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.05)}
+.s .n{font:600 13px "JetBrains Mono";color:var(--dim);width:16px;padding-top:3px}
+.s.sel .n{color:var(--amber)}
+.s .t{flex:1;font-size:16px;line-height:1.38}
+.s .g{display:block;margin-top:6px;font:12px "JetBrains Mono";color:var(--amber)}
+.lang{font:700 11px "JetBrains Mono";letter-spacing:.08em;padding:5px 8px;border-radius:8px;white-space:nowrap}
+.edit{width:100%;min-height:140px;flex:1;resize:none;border-radius:16px;border:1px solid var(--line);background:rgba(5,7,15,.5);color:var(--text);
+  font:16px/1.5 Inter;padding:14px;display:none}
+.panel.editing .edit{display:block}.panel.editing .src{display:none}
+.editbtn{margin-left:8px;font:600 12px Inter;color:var(--muted);background:var(--glass);border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer}
+
+/* concept space */
+.space{position:relative;flex:1;border-radius:18px;overflow:hidden;min-height:260px;
+  background:radial-gradient(70% 70% at 50% 45%, rgba(139,124,255,.16), transparent 70%), rgba(3,5,12,.7);border:1px solid var(--line)}
+.space svg{position:absolute;inset:0;width:100%;height:100%}
+.space .gridl{stroke:rgba(255,255,255,.05)}
+.space .beam{stroke:url(#beam);stroke-width:2;fill:none;stroke-dasharray:5 6;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.space .halo{fill:url(#halo)}
+.space .lbl{fill:#C5CCDD;font:600 12.5px Inter}
+.space .nlbl{font:700 11px "JetBrains Mono"}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font:12px "JetBrains Mono";color:var(--muted)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.caption{margin-top:8px;font-size:13px;color:var(--dim)}
+
+/* brief */
+.brief{display:flex;flex-direction:column;gap:12px;overflow:auto}
+.b{padding:16px 18px;border-radius:18px;background:rgba(5,7,15,.55);border:1px solid rgba(255,185,56,.18);animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.b .t{font:600 20px/1.35 Inter;letter-spacing:-.01em}
+.b .meta{display:flex;align-items:center;gap:8px;margin-top:10px}
+.ref{font:700 12px "JetBrains Mono";padding:4px 8px;border-radius:7px;display:inline-flex;gap:6px;align-items:center}
+.bar{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden;margin-left:6px}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--amber),var(--orange))}
+.pct{font:12px "JetBrains Mono";color:var(--muted);width:92px;text-align:right;white-space:nowrap}
+.raw{font:15px/1.55 Inter;color:#B9C1D6;padding:14px 16px;border-radius:16px;border:1px dashed rgba(255,255,255,.16);background:rgba(5,7,15,.35);font-style:italic}
+.panel.editing .raw,.panel.editing .split{display:none}
+.split{font-size:11.5px;color:var(--dim);letter-spacing:.04em;margin:12px 0 10px;text-align:center}
+
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.kpi{display:flex;align-items:baseline;gap:12px;padding:14px 18px;border-radius:16px;background:var(--glass);border:1px solid var(--line)}
+.kpi b{font:800 30px Inter;letter-spacing:-.03em}
+.kpi span{font:12px "JetBrains Mono";letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.kpi.hl b{background:linear-gradient(90deg,var(--amber),var(--orange));-webkit-background-clip:text;color:transparent}
+.loading .panel{opacity:.55}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(0,0,0,.25);border-top-color:#1B1203;animation:r 1s linear infinite;display:none}
+.loading .spin{display:block}
+@keyframes r{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="aura"></div><div class="grain"></div>
+<div class="app" id="app">
+  <div class="top">
+    <div class="brand"><div class="logo"></div>ConceptBrief<span style="color:var(--muted);font-weight:500">&nbsp;Studio</span><small>NEXT-CONCEPT MODEL</small></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="spacer"></div>
+    <div class="seg" id="target"><button data-v="fr" class="on">FR</button><button data-v="en">EN</button></div>
+    <div class="switch on" id="gloss"><div class="k"></div>Factory glossary</div>
+    <button class="run" id="run"><div class="spin"></div>Generate brief</button>
+  </div>
+
+  <div class="stage">
+    <section class="panel" id="inPanel">
+      <div class="ph"><div class="step">1</div><h3>Shift note</h3><span class="sub" id="inSub"></span><button class="editbtn" id="editbtn">Edit</button></div>
+      <div class="raw" id="raw"></div>
+      <div class="split mono">↓ split into concepts · language detected per sentence</div>
+      <div class="src" id="src"></div>
+      <textarea class="edit" id="report"></textarea>
+    </section>
+    <section class="panel">
+      <div class="ph"><div class="step">2</div><h3>Concept space</h3><span class="sub">SONAR · 1024-D → 2-D</span></div>
+      <div class="space" id="space"></div>
+      <div class="legend" id="legend"></div>
+      <div class="caption">Each dot is the meaning of one sentence (real SONAR vectors). The planner picks ideas, not words.</div>
+    </section>
+    <section class="panel out">
+      <div class="ph"><div class="step">3</div><h3 id="outTitle">Brief</h3><span class="sub">every line traced to its source</span></div>
+      <div class="brief" id="brief"></div>
+    </section>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+</div>
+
+<script>
+const EXAMPLES = [
+  {name:"Quality audit · Lot 2381", text:"Quality audit, lot 2381. Zwölf Kabel haben einen schlechten Crimp. Le connecteur est cassé sur deux faisceaux. The parts are in quarantine. Faltan terminales en el almacén."},
+  {name:"Maintenance · Line 4", text:"Mantenimiento, línea 4. La machine chauffe depuis ce matin. The technician replaced the cooling fan. La línea ha vuelto a funcionar por la tarde. Le capteur de température reste à surveiller."},
+  {name:"Night shift · Line 2", text:"Night shift report, line 2. La sertisseuse est tombée en panne à 3h. We lost 45 minutes of production. El técnico cambió el aplicador. Lmochkil mazal, kantsennaw lpiece de rechange."},
+];
+const LANGS = {
+  eng:{l:"EN", c:"#6EA8FF"}, fra:{l:"FR", c:"#8B7CFF"}, spa:{l:"ES", c:"#3EE0D0"}, deu:{l:"DE", c:"#B7F36B"},
+  arabizi:{l:"DARIJA", c:"#FF6FA0"}, ary:{l:"DARIJA", c:"#FF6FA0"}, arb:{l:"AR", c:"#FF6FA0"}
+};
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+let state = {ex:0, target:"fr", glossary:true};
+
+function tabs(){
+  $("#tabs").innerHTML = EXAMPLES.map((e,i)=>`<button class="tab ${i===state.ex?"on":""}" data-i="${i}">${e.name}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{state.ex=+b.dataset.i;$("#report").value=EXAMPLES[state.ex].text;tabs();run();});
+}
+document.querySelectorAll("#target button").forEach(b=>b.onclick=()=>{
+  state.target=b.dataset.v;document.querySelectorAll("#target button").forEach(x=>x.classList.toggle("on",x===b));run();});
+$("#gloss").onclick=()=>{state.glossary=!state.glossary;$("#gloss").classList.toggle("on",state.glossary);run();};
+$("#run").onclick=()=>{$("#inPanel").classList.remove("editing");run();};
+$("#editbtn").onclick=()=>$("#inPanel").classList.toggle("editing");
+
+function langTag(code){const L=LANGS[code]||{l:code.toUpperCase(),c:"#999"};
+  return `<span class="lang" style="color:${L.c};background:${L.c}1f;border:1px solid ${L.c}55">${L.l}</span>`;}
+
+function space(d){
+  const el=$("#space"), W=Math.round(el.clientWidth), H=Math.round(el.clientHeight);
+  const lane=W-70, P=46, n=d.summary.length;
+  const pt=xy=>[P+xy[0]*(W*0.62-P), P+20+xy[1]*(H-2*P-40)];
+  const orb=j=>[lane, H/2+(j-(n-1)/2)*Math.min(86,(H-120)/Math.max(n-1,1))];
+  let g=`<svg viewBox="0 0 ${W} ${H}"><defs>
+    <linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#FFB938" stop-opacity=".15"/><stop offset="1" stop-color="#FFB938"/></linearGradient>
+    <radialGradient id="halo"><stop offset="0" stop-color="#FFB938" stop-opacity=".5"/><stop offset="1" stop-color="#FFB938" stop-opacity="0"/></radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  for(let x=0;x<=W;x+=36) g+=`<line class="gridl" x1="${x}" y1="0" x2="${x}" y2="${H}"/>`;
+  for(let y=0;y<=H;y+=36) g+=`<line class="gridl" x1="0" y1="${y}" x2="${W}" y2="${y}"/>`;
+  g+=`<line x1="${lane}" y1="30" x2="${lane}" y2="${H-30}" stroke="rgba(255,185,56,.18)" stroke-dasharray="2 6"/>
+      <text x="${lane}" y="24" text-anchor="middle" class="nlbl" fill="#FFB938">BRIEF</text>`;
+  d.summary.forEach((s,j)=>s.sources.forEach(i=>{const [x1,y1]=orb(j),[x2,y2]=pt(d.sources[i].xy);
+    g+=`<path class="beam" d="M${x2},${y2} C${x2+90},${y2} ${x1-120},${y1} ${x1},${y1}"/>`;}));
+  d.sources.forEach((s,i)=>{const [x,y]=pt(s.xy),c=(LANGS[s.lang]||{c:"#999"}).c;
+    g+=`<circle cx="${x}" cy="${y}" r="26" fill="${c}" opacity=".10"/>
+        <circle cx="${x}" cy="${y}" r="${s.selected?10:8}" fill="${c}" stroke="#05070F" stroke-width="2.5" filter="url(#glow)" opacity="${s.selected?1:.5}"/>
+        <text class="nlbl" x="${x}" y="${y-18}" text-anchor="middle" fill="${c}">${i+1} · ${(LANGS[s.lang]||{l:""}).l}</text>`;});
+  d.summary.forEach((s,j)=>{const [x,y]=orb(j);
+    g+=`<circle class="halo" cx="${x}" cy="${y}" r="34"/><circle cx="${x}" cy="${y}" r="15" fill="#FFB938" filter="url(#glow)"/>
+        <text class="nlbl" x="${x}" y="${y+4}" text-anchor="middle" fill="#1B1203" style="font-size:13px">${String.fromCharCode(65+j)}</text>`;});
+  el.innerHTML=g+"</svg>";
+  const seen=[...new Set(d.sources.map(s=>(LANGS[s.lang]||{l:s.lang}).l))];
+  $("#legend").innerHTML=seen.map(l=>{const c=Object.values(LANGS).find(x=>x.l===l).c;return `<span><i style="background:${c}"></i>${l}</span>`}).join("")
+    +`<span><i style="background:#FFB938;box-shadow:0 0 8px #FFB938"></i>BRIEF LINE</span>`;
+}
+
+function render(d){
+  $("#raw").textContent="“"+$("#report").value+"”";
+  $("#src").innerHTML=d.sources.map((s,i)=>`<div class="s ${s.selected?"sel":""}"><span class="n">${i+1}</span>
+    <span class="t" dir="auto">${esc(s.text)}${s.glossary.length?`<span class="g">glossary → ${esc(s.glossary[0])}</span>`:""}</span>${langTag(s.lang)}</div>`).join("");
+  const nl=new Set(d.sources.map(s=>(LANGS[s.lang]||{l:s.lang}).l)).size;
+  $("#inSub").textContent=`${d.sources.length} sentences · ${nl} languages`;
+  $("#outTitle").textContent= state.target==="fr" ? "Brief · Français" : "Brief · English";
+  $("#brief").innerHTML=d.summary.map((s,j)=>{
+    const sc=s.scores.length?Math.max(...s.scores):0;
+    const refs=s.sources.map(i=>{const c=(LANGS[d.sources[i].lang]||{c:"#999"}).c;
+      return `<span class="ref" style="color:${c};background:${c}1f;border:1px solid ${c}55">#${i+1} ${(LANGS[d.sources[i].lang]||{l:""}).l}</span>`}).join("")
+      || `<span class="ref" style="color:#8E98B0;background:#ffffff10">no source</span>`;
+    return `<div class="b" style="animation-delay:${j*80}ms"><div class="t"><span style="color:#FFB938;font:700 14px JetBrains Mono;margin-right:10px">${String.fromCharCode(65+j)}</span>${esc(s.text)}</div>
+      <div class="meta">${refs}<div class="bar"><i style="width:${Math.round(sc*100)}%"></i></div><span class="pct">${Math.round(sc*100)}% match</span></div></div>`}).join("");
+  const traced=d.summary.filter(s=>s.sources.length).length;
+  const k=[[d.sources.length,"sentences in"],[nl,"languages"],[d.summary.length,"ideas kept"],[`${d.seconds}s`,"CPU only, no GPU"],[`${traced}/${d.summary.length}`,"lines traced"]];
+  $("#kpis").innerHTML=k.map((x,i)=>`<div class="kpi ${i===4?"hl":""}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+  space(d);
+}
+
+async function run(){
+  $("#app").classList.add("loading");
+  const r=await fetch("/api/brief",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({report:$("#report").value,target:state.target,k:5,glossary:state.glossary})});
+  const d=await r.json(); $("#app").classList.remove("loading"); render(d); document.body.dataset.ready="1";
+}
+$("#report").value=EXAMPLES[0].text; tabs(); run();
+</script>
+</body>
+</html>
